@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#234b39">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>Apontamento de horas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="entrar" hidden>
+  <h1>Apontamento de horas</h1>
+  <form id="formEntrar">
+    <label for="codigo">Senha do gerente</label>
+    <input id="codigo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" required>
+    <button class="grande">Entrar</button>
+  </form>
+  <p class="suave">A senha é dada pelo RH. A primeira entrada precisa de internet.</p>
+  <button type="button" class="instalar" data-instalar>Instalar no celular</button>
+</main>
+
+<main id="espera" hidden>
+  <h1 id="esperaTitulo">Aguardando o RH liberar este celular</h1>
+  <p>Avise o RH e informe o número deste celular:</p>
+  <p id="numero" class="numero"></p>
+  <p id="esperaAviso" class="suave" role="status"></p>
+  <button type="button" id="verificar" class="grande">Verificar de novo</button>
+  <button type="button" id="outraSenha" class="leve">Usar outra senha</button>
+</main>
+
+<main id="dia" hidden>
+  <header><div><b id="fazenda"></b><small id="ligacao" aria-live="polite"></small></div><button type="button" id="menu" class="leve">Sair</button></header>
+  <div class="data"><button type="button" id="antes" aria-label="Dia anterior">‹</button><div><b id="dataNome"></b><input type="date" id="data" aria-label="Escolher a data"></div><button type="button" id="depois" aria-label="Próximo dia">›</button></div>
+  <p id="parados" class="recado" role="status" hidden></p>
+  <p id="contagem" class="suave"></p>
+  <input id="busca" type="search" placeholder="Buscar funcionário" aria-label="Buscar funcionário">
+  <div id="lista"></div>
+  <button type="button" class="instalar" data-instalar>Instalar no celular</button>
+  <footer><button type="button" id="enviar" class="grande"></button></footer>
+</main>
+
+<main id="pessoa" hidden>
+  <header><button type="button" id="voltar" class="leve">‹ Voltar</button></header>
+  <h1 id="nome"></h1><p id="qualDia" class="suave"></p><p id="recado" class="recado" hidden></p>
+  <form id="formPessoa">
+    <fieldset><legend>Situação</legend><div class="opcoes" id="situacoes"></div></fieldset>
+    <div id="horas">
+      <div class="dupla"><div><label for="entrada">Entrada</label><input type="time" id="entrada"></div><div><label for="saida">Saída</label><input type="time" id="saida"></div></div>
+      <fieldset><legend>Almoço</legend><div class="opcoes tres" id="almocos"></div></fieldset>
+    </div>
+    <label for="obs">Observação (opcional)</label><input id="obs" maxlength="200" autocomplete="off">
+    <p id="erro" class="erro" role="alert"></p>
+    <button class="grande">Salvar e ir ao próximo</button>
+  </form>
+</main>
+
+<dialog id="janela"><div id="janelaCorpo"></div></dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
